@@ -1,6 +1,27 @@
+@import '@fontsource/material-symbols-outlined';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Material Symbols Outlined icon system - Must be before utilities */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    font-weight: 400 !important;
+    font-style: normal;
+    font-size: 24px;
+    display: inline-flex;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-feature-settings: 'liga';
+    font-feature-settings: 'liga';
+}
 
 @layer base {
     body {
@@ -10,4 +31,82 @@
     h1, h2, h3, h4, h5, h6 {
         @apply font-display tracking-tight text-on-surface;
     }
+}
+
+:root {
+    --erp-sidebar-bg: #f0f4f7;
+    --erp-sidebar-text: #1f2937;
+    --erp-sidebar-muted: #64748b;
+    --erp-header-bg: rgba(247, 249, 251, 0.98);
+    --erp-header-text: #1f2937;
+    --erp-accent: #545f74;
+}
+
+.theme-default {
+    --erp-sidebar-bg: #f0f4f7;
+    --erp-sidebar-text: #1f2937;
+    --erp-sidebar-muted: #64748b;
+    --erp-header-bg: rgba(247, 249, 251, 0.98);
+    --erp-header-text: #1f2937;
+    --erp-accent: #545f74;
+}
+
+.theme-modern {
+    --erp-sidebar-bg: #111827;
+    --erp-sidebar-text: #f8fafc;
+    --erp-sidebar-muted: #cbd5e1;
+    --erp-header-bg: rgba(15, 23, 42, 0.96);
+    --erp-header-text: #f8fafc;
+    --erp-accent: #2563eb;
+}
+
+.theme-ocean {
+    --erp-sidebar-bg: #0f172a;
+    --erp-sidebar-text: #e2e8f0;
+    --erp-sidebar-muted: #94a3b8;
+    --erp-header-bg: rgba(15, 23, 42, 0.92);
+    --erp-header-text: #f8fafc;
+    --erp-accent: #0284c7;
+}
+
+.sidebar-theme {
+    background-color: var(--erp-sidebar-bg) !important;
+    color: var(--erp-sidebar-text) !important;
+}
+
+.sidebar-theme .text-on-surface,
+.sidebar-theme .text-on-surface-variant,
+.sidebar-theme .text-outline,
+.sidebar-theme .text-tertiary,
+.sidebar-theme .text-primary {
+    color: var(--erp-sidebar-text) !important;
+}
+
+.sidebar-theme .text-on-surface-variant {
+    color: var(--erp-sidebar-muted) !important;
+}
+
+.header-theme {
+    background-color: var(--erp-header-bg) !important;
+    color: var(--erp-header-text) !important;
+}
+
+.header-theme .text-on-surface,
+.header-theme .text-on-surface-variant,
+.header-theme .text-outline,
+.header-theme .text-tertiary,
+.header-theme .text-primary {
+    color: var(--erp-header-text) !important;
+}
+
+.header-theme .text-on-surface-variant {
+    color: rgba(248, 250, 252, 0.8) !important;
+}
+
+.header-theme .hover\:bg-surface-container-high:hover {
+    background-color: rgba(255,255,255,0.1) !important;
+}
+
+.bg-tertiary {
+    background-color: var(--erp-accent) !important;
 }

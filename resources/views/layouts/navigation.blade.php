@@ -1,5 +1,5 @@
 <header 
-    class="fixed top-0 right-0 left-0 z-[50] flex justify-between items-center px-4 sm:px-8 py-4 bg-surface/50 backdrop-blur-xl border-none transition-all duration-300" 
+    class="fixed top-0 right-0 left-0 z-[60] flex justify-between items-center px-4 sm:px-8 py-4 header-theme backdrop-blur-xl border-b border-surface-container-high/80 shadow-lg transition-all duration-300" 
     :class="{
         'lg:left-64': !collapsed, 
         'lg:left-20': collapsed,
@@ -16,13 +16,7 @@
             <span class="material-symbols-outlined">menu</span>
         </button>
 
-        <!-- Desktop Sidebar Toggle -->
-        <button 
-            @click="collapsed = !collapsed" 
-            class="hidden lg:flex p-2 text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all"
-        >
-            <span class="material-symbols-outlined transition-transform duration-500" :class="collapsed ? 'rotate-180' : ''" x-text="collapsed ? 'menu' : 'menu_open'"></span>
-        </button>
+        <!-- Desktop Sidebar Toggle moved to the fixed layout wrapper to avoid sidebar z-index conflicts -->
 
         <div class="relative group hidden sm:block">
             <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline/40 text-lg group-focus-within:text-tertiary transition-colors">search</span>
@@ -39,15 +33,37 @@
             @endif
         </div>
 
-        <!-- Notifications -->
-        <button class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-ter transition-all active:scale-95 group relative">
-            <span class="material-symbols-outlined text-[20px] sm:text-[22px]">notifications</span>
-            <span class="absolute top-2.5 right-2.5 w-1.5 h-1.5 sm:w-2 sm:h-2 bg-error rounded-full border-2 border-surface animate-pulse"></span>
-        </button>
+        <!-- Theme Picker -->
+        <div class="relative">
+            <button @click="settingsOpen = !settingsOpen" type="button" class="w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center rounded-full bg-surface-container-lowest text-on-surface shadow-sm border border-surface-container-high/70 hover:bg-surface-container-high hover:text-on-surface transition-all active:scale-95 group">
+                <span class="material-symbols-outlined text-[20px] sm:text-[22px]">palette</span>
+            </button>
+            <div x-show="settingsOpen" x-cloak x-transition x-on:click.away="settingsOpen = false" class="absolute right-0 top-full mt-2 w-60 rounded-3xl bg-surface-container-lowest border border-surface-container-high shadow-xl p-3 text-on-surface z-[70]">
+                <div class="text-[10px] uppercase tracking-widest font-black text-on-surface-variant mb-2">UI theme</div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button @click="theme='default'; accent='#545f74'; settingsOpen=false" :class="theme === 'default' ? 'ring-2 ring-tertiary' : ''" class="rounded-2xl border border-surface-container-high p-3 flex flex-col items-center justify-center transition">
+                        <div class="w-8 h-8 rounded-xl bg-surface-container-high border border-surface-container-low mb-2"></div>
+                        <span class="text-[10px] font-semibold">Light</span>
+                    </button>
+                    <button @click="theme='modern'; accent='#2563eb'; settingsOpen=false" :class="theme === 'modern' ? 'ring-2 ring-tertiary' : ''" class="rounded-2xl border border-surface-container-high p-3 flex flex-col items-center justify-center transition">
+                        <div class="w-8 h-8 rounded-xl bg-slate-900 border border-slate-700 mb-2"></div>
+                        <span class="text-[10px] font-semibold">Modern</span>
+                    </button>
+                    <button @click="theme='ocean'; accent='#0284c7'; settingsOpen=false" :class="theme === 'ocean' ? 'ring-2 ring-tertiary' : ''" class="rounded-2xl border border-surface-container-high p-3 flex flex-col items-center justify-center transition">
+                        <div class="w-8 h-8 rounded-xl bg-sky-900 border border-sky-700 mb-2"></div>
+                        <span class="text-[10px] font-semibold">Ocean</span>
+                    </button>
+                </div>
+                <div class="mt-3 pt-3 border-t border-surface-container-high text-xs text-on-surface-variant">
+                    <div class="mb-2 uppercase tracking-widest font-bold text-[10px]">Custom accent</div>
+                    <div class="flex items-center gap-3">
+                        <input type="color" x-model="accent" class="w-10 h-10 p-0 border-none rounded-full cursor-pointer shadow-inner" />
+                        <div class="flex-1 text-[12px] text-on-surface">Accent color applies to ERP highlights and active UI accents.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <div class="h-6 w-px bg-outline-variant/10"></div>
-
-        <!-- User Profile Dropdown -->
         <x-dropdown align="right" width="48">
             <x-slot name="trigger">
                 <button class="flex items-center gap-3 active:scale-95 transition-transform group">

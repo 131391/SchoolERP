@@ -3,6 +3,7 @@
     <select 
         wire:model.live="selectedSchoolId"
         class="bg-transparent border-none p-0 pr-8 text-sm font-display font-bold text-on-surface focus:ring-0 focus:outline-none appearance-none cursor-pointer"
+        style="appearance:none; -webkit-appearance:none; -moz-appearance:none; background-image: none;"
     >
         @foreach($schools as $school)
             <option value="{{ $school->id }}">{{ $school->name }}</option>

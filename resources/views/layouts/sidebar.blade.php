@@ -1,5 +1,5 @@
 <aside id="main-sidebar"
-    class="fixed left-0 top-0 h-screen bg-surface-container-low flex flex-col gap-2 p-4 transition-all duration-300 z-[60] overflow-y-auto no-scrollbar shadow-2xl lg:shadow-none border-none"
+    class="fixed left-0 top-0 h-screen sidebar-theme flex flex-col gap-2 p-4 transition-all duration-300 z-[60] overflow-y-auto no-scrollbar shadow-2xl lg:shadow-none border-none"
     :class="{
         'w-64': !collapsed,
         'w-20': collapsed,
